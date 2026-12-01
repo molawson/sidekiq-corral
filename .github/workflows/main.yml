@@ -10,17 +10,28 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    name: Ruby ${{ matrix.ruby }}
+    name: Ruby ${{ matrix.ruby }}, ${{ matrix.gemfile }}
     strategy:
       fail-fast: false
       matrix:
         ruby:
+          - '4.0'
           - '3.4'
           - '3.3'
           - '3.2'
           - '3.1'
+        gemfile:
+          - sidekiq_8
+          - sidekiq_7.3
+          - sidekiq_6.5
+        exclude:
+          - ruby: '3.1'
+            gemfile: sidekiq_8
+          - ruby: '4.0'
+            gemfile: sidekiq_6.5
 
     env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/${{ matrix.gemfile }}.gemfile
       BUNDLE_WITHOUT: lint
 
     steps:
