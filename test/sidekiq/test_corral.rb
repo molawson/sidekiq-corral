@@ -79,6 +79,22 @@ module Sidekiq
         assert_equal("low", job["queue"])
       end
 
+      def test_symbol_corral_in_job_payload_becomes_string_before_serialization
+        job = { "queue" => "low", "corral" => :critical }
+        Corral::Client.new({}).call(DummyJob, job, "low", nil) { nil }
+
+        assert_equal("critical", job["corral"])
+        assert_equal("critical", job["queue"])
+      end
+
+      def test_symbol_current_corral_becomes_string_before_serialization
+        job = { "queue" => "low" }
+        Corral.confine(:critical) { Corral::Client.new({}).call(DummyJob, job, "low", nil) { nil } }
+
+        assert_equal("critical", job["corral"])
+        assert_equal("critical", job["queue"])
+      end
+
       def test_explicit_nil_corral
         DummyJob.set(corral: nil).perform_async
 
