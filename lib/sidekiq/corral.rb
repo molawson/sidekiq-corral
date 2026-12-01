@@ -49,8 +49,11 @@ module Sidekiq
       end
 
       def call(_worker_class, job, _queue, _redis_pool)
-        job["corral"] = Corral.current if Corral.current
-        job["queue"] = job["corral"] if job["corral"] && !@exempt_queues.include?(job["queue"])
+        corral = Corral.current || job["corral"]
+        if corral
+          job["corral"] = corral.to_s
+          job["queue"] = job["corral"] unless @exempt_queues.include?(job["queue"])
+        end
         yield
       end
     end
