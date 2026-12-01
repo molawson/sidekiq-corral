@@ -8,6 +8,7 @@ gemspec
 gem "minitest", "~> 5.0"
 gem "minitest-color", "~> 0.0.2"
 gem "rake", "~> 13.0"
+gem "appraisal", "~> 2.5"
 
 group :lint do
   gem "rubocop", "~> 1.21"

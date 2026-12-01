@@ -111,6 +111,19 @@ NormalJob               # queue: "backfill"       corral: "backfill"
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
+### Testing against multiple Sidekiq versions
+
+The root `Gemfile.lock` is for everyday development. CI also runs the tests against each supported Sidekiq version using [Appraisal](https://github.com/thoughtbot/appraisal), which keeps a gemfile and lockfile per version in `gemfiles/`, generated from `Appraisals`.
+
+```sh
+bundle exec appraisal install                # install the gems for every version
+bundle exec appraisal rake test              # run the tests against every version
+bundle exec appraisal sidekiq-7.3 rake test  # run the tests against one version
+bundle exec appraisal list                   # list the versions
+```
+
+After changing the `Gemfile` or `Appraisals`, run `bundle exec appraisal install` and commit the regenerated files in `gemfiles/`. To update the gems in those lockfiles, run `bundle exec appraisal update`.
+
 To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
 
 ## Contributing
