@@ -7,8 +7,8 @@ module MiddlewareSetup
     end
 
     Sidekiq.configure_server do |config|
-      config.server_middleware { |chain| chain.add(Sidekiq::Corral::Server) }
-      config.client_middleware { |chain| chain.add(Sidekiq::Corral::Client) }
+      config.server_middleware { |chain| chain.remove(Sidekiq::Corral::Server) }
+      config.client_middleware { |chain| chain.remove(Sidekiq::Corral::Client) }
     end
   end
 
