@@ -119,6 +119,8 @@ Batch callbacks don't inherit the corral of the jobs in the batch: a callback ru
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
+`rake test:server` runs the middleware in an embedded Sidekiq server (Sidekiq 7+). Because the server registers itself and writes stats in Redis, it only runs when you set `REDIS_URL` explicitly, ideally to a Redis database nothing else uses. `rake` runs both.
+
 ### Testing against multiple Sidekiq versions
 
 The root `Gemfile.lock` is for everyday development. CI also runs the tests against each supported Sidekiq version using [Appraisal](https://github.com/thoughtbot/appraisal), which keeps a gemfile and lockfile per version in `gemfiles/`, generated from `Appraisals`.

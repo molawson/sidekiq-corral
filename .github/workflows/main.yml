@@ -33,6 +33,7 @@ jobs:
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/${{ matrix.gemfile }}.gemfile
       BUNDLE_WITHOUT: lint
+      REDIS_URL: redis://localhost:6379/0
 
     services:
       redis:
