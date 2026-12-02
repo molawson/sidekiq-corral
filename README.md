@@ -55,6 +55,10 @@ end
 
 All jobs enqueued within that block (including those enqueued in `ClassThatEnqueuesJobs`, etc.) will be put in the `"backfill"` corral and processed on the `"backfill"` queue.
 
+### Corral names are Strings
+
+You can pass a corral as a Symbol to `set` or `confine`, but it's always stored as a String, like Sidekiq's queue names. `Sidekiq::Corral.current` returns `"backfill"` after `confine(:backfill)`, both where the job is enqueued and inside the job, and the job's `"corral"` and `"queue"` are `"backfill"` too.
+
 
 ### Exempt Queues
 
@@ -105,6 +109,10 @@ NormalJob               # queue: "backfill"       corral: "backfill"
 -> SpecialJob           # queue: "notifications"  corral: "backfill"
    -> AnotherNormalJob  # queue: "backfill"       corral: "backfill"
 ```
+
+### Sidekiq Pro batch callbacks
+
+Batch callbacks don't inherit the corral of the jobs in the batch: a callback runs on its own queue even when every job in the batch ran in a corral. If a callback needs to run in the corral, set its queue yourself.
 
 
 ## Development
