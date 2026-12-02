@@ -2,7 +2,7 @@ PATH
   remote: .
   specs:
     sidekiq-corral (0.1.0)
-      sidekiq (>= 6.5, < 9)
+      sidekiq (>= 6.5)
 
 GEM
   remote: https://rubygems.org/
