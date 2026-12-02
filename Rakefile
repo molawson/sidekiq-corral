@@ -6,7 +6,13 @@ require "rake/testtask"
 Rake::TestTask.new(:test) do |t|
   t.libs << "test"
   t.libs << "lib"
-  t.test_files = FileList["test/**/test_*.rb"]
+  t.test_files = FileList["test/**/test_*.rb"].exclude("test/server/**/*")
+end
+
+Rake::TestTask.new("test:server") do |t|
+  t.description = "Run tests against an embedded Sidekiq server (needs REDIS_URL)"
+  t.libs << "lib"
+  t.test_files = FileList["test/server/**/test_*.rb"]
 end
 
 begin
@@ -20,4 +26,4 @@ else
   SyntaxTree::Rake::WriteTask.new
 end
 
-task default: %i[test]
+task default: %w[test test:server]
