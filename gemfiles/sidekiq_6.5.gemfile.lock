@@ -1,7 +1,7 @@
 PATH
   remote: ..
   specs:
-    sidekiq-corral (0.1.0)
+    sidekiq-corral (1.0.0)
       sidekiq (>= 6.5)
 
 GEM
