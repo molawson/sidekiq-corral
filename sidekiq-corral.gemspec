@@ -26,7 +26,23 @@ Gem::Specification.new do |spec|
       `git ls-files -z`.split("\x0")
         .reject do |f|
           (File.expand_path(f) == __FILE__) ||
-            f.start_with?(*%w[bin/ test/ spec/ features/ .git .circleci appveyor Gemfile])
+            f.start_with?(
+              *%w[
+                bin/
+                test/
+                spec/
+                features/
+                gemfiles/
+                .git
+                .circleci
+                .rubocop.yml
+                .streerc
+                appveyor
+                Appraisals
+                Gemfile
+                Rakefile
+              ],
+            )
         end
     end
   spec.require_paths = ["lib"]
