@@ -12,7 +12,7 @@ module Sidekiq
     class << self
       def confine(queue)
         orig_queue = current
-        self.current = queue
+        self.current = queue&.to_s
         yield
       ensure
         self.current = orig_queue

@@ -16,6 +16,14 @@ module Sidekiq
       assert_nil(Corral.current)
     end
 
+    def test_confine_stores_symbol_as_string
+      Corral.confine(:inner_corral) { assert_equal("inner_corral", Corral.current) }
+    end
+
+    def test_confine_with_nil_clears_corral_in_block
+      Corral.confine("outer_corral") { Corral.confine(nil) { assert_nil(Corral.current) } }
+    end
+
     def test_confine_resets_to_original_value
       Corral.confine("outer_corral") do
         assert_equal("outer_corral", Corral.current)
