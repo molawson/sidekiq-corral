@@ -46,10 +46,10 @@ This will both set the corral and the queue for that job and any job enqueued du
 If you're enqueueing multiple jobs or calling classes that enqueue jobs of their own and you want to confine everything to a single queue, you can use `Sidekiq::Corral.confine`:
 
 ```ruby
-Sidekiq::Corral.confne("backfill") do
+Sidekiq::Corral.confine("backfill") do
   SomeJob.perform_async(args)
   ClassThatEnqueuesJobs.new.call(more_args)
-  AnotherJob.peform_async(even_more_args) 
+  AnotherJob.perform_async(even_more_args)
 end
 ```
 
@@ -82,7 +82,7 @@ class SpecialJob
   include Sidekiq::Job
   sidekiq_options queue: "notifications"
   
-  def peform
+  def perform
     AnotherNormalJob.perform_async
   end
 end
